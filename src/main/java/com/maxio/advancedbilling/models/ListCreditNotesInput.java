@@ -33,7 +33,6 @@ public class ListCreditNotesInput {
      * Default constructor.
      */
     public ListCreditNotesInput() {
-        dateField = CreditNoteDateField.ISSUE_DATE;
         page = 1;
         perPage = 20;
         direction = Direction.DESC;
@@ -473,7 +472,7 @@ public class ListCreditNotesInput {
      */
     public static class Builder {
         private Integer subscriptionId;
-        private CreditNoteDateField dateField = CreditNoteDateField.ISSUE_DATE;
+        private CreditNoteDateField dateField;
         private String startDate;
         private String endDate;
         private String startDatetime;

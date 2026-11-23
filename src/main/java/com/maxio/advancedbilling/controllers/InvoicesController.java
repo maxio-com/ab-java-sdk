@@ -414,7 +414,7 @@ public final class InvoicesController extends BaseController {
                         .queryParam(param -> param.key("subscription_id")
                                 .value(input.getSubscriptionId()).isRequired(false))
                         .queryParam(param -> param.key("date_field")
-                                .value((input.getDateField() != null) ? input.getDateField().value() : "issue_date").isRequired(false))
+                                .value((input.getDateField() != null) ? input.getDateField().value() : null).isRequired(false))
                         .queryParam(param -> param.key("start_date")
                                 .value(input.getStartDate()).isRequired(false))
                         .queryParam(param -> param.key("end_date")

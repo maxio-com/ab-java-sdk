@@ -1,24 +1,24 @@
 
-# Segment Price Point Errors Error Exception
+# Segment Price Point Errors Exception
 
 Returned when a segment write targets a subscription's custom price point. Segments on a custom price point can only be set through `custom_price` on the subscription or component endpoints.
 
 ## Structure
 
-`SegmentPricePointErrorsErrorException`
+`SegmentPricePointErrorsException`
 
 ## Fields
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `Errors` | [`Errors`](../../doc/models/errors.md) | Required | - | Errors getErrors() | setErrors(Errors errors) |
+| `Errors` | [`SegmentPricePointErrorDetails`](../../doc/models/segment-price-point-error-details.md) | Required | Price-point validation error details for segment writes. | SegmentPricePointErrorDetails getErrors() | setErrors(SegmentPricePointErrorDetails errors) |
 
 ## Example
 
 ```java
 try {
     // make the API call
-} catch (SegmentPricePointErrorsErrorException e) {
+} catch (SegmentPricePointErrorsException e) {
     e.printStackTrace();
 } catch (ApiException e) {
     e.printStackTrace();

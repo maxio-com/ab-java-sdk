@@ -2677,7 +2677,7 @@ This endpoint requires [BasicAuth](../../doc/auth/basic-authentication.md)
 
 ## Response Type
 
-**200**: OK
+**201**: Created
 
 [`InvoiceResponse`](../../doc/models/invoice-response.md)
 

@@ -7,54 +7,30 @@
 package com.maxio.advancedbilling.models;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import io.apimatic.core.types.BaseModel;
 import java.util.List;
 
 /**
- * This is a model class for Errors1 type.
+ * This is a model class for SegmentPricePointErrorDetails type.
  */
-public class Errors1
+public class SegmentPricePointErrorDetails
         extends BaseModel {
-    private List<String> perPage;
     private List<String> pricePoint;
 
     /**
      * Default constructor.
      */
-    public Errors1() {
+    public SegmentPricePointErrorDetails() {
     }
 
     /**
      * Initialization constructor.
-     * @param  perPage  List of String value for perPage.
      * @param  pricePoint  List of String value for pricePoint.
      */
-    public Errors1(
-            List<String> perPage,
+    public SegmentPricePointErrorDetails(
             List<String> pricePoint) {
-        this.perPage = perPage;
         this.pricePoint = pricePoint;
-    }
-
-    /**
-     * Getter for PerPage.
-     * @return Returns the List of String
-     */
-    @JsonGetter("per_page")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public List<String> getPerPage() {
-        return perPage;
-    }
-
-    /**
-     * Setter for PerPage.
-     * @param perPage Value for List of String
-     */
-    @JsonSetter("per_page")
-    public void setPerPage(List<String> perPage) {
-        this.perPage = perPage;
     }
 
     /**
@@ -62,7 +38,6 @@ public class Errors1
      * @return Returns the List of String
      */
     @JsonGetter("price_point")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     public List<String> getPricePoint() {
         return pricePoint;
     }
@@ -77,44 +52,43 @@ public class Errors1
     }
 
     /**
-     * Converts this Errors1 into string format.
+     * Converts this SegmentPricePointErrorDetails into string format.
      * @return String representation of this class
      */
     @Override
     public String toString() {
-        return "Errors1 [" + "perPage=" + perPage + ", pricePoint=" + pricePoint
+        return "SegmentPricePointErrorDetails [" + "pricePoint=" + pricePoint
                 + ", additionalProperties=" + getAdditionalProperties() + "]";
     }
 
     /**
-     * Builds a new {@link Errors1.Builder} object.
+     * Builds a new {@link SegmentPricePointErrorDetails.Builder} object.
      * Creates the instance with the state of the current model.
-     * @return a new {@link Errors1.Builder} object
+     * @return a new {@link SegmentPricePointErrorDetails.Builder} object
      */
     public Builder toBuilder() {
-        Builder builder = new Builder()
-                .perPage(getPerPage())
-                .pricePoint(getPricePoint());
+        Builder builder = new Builder(pricePoint);
         return builder;
     }
 
     /**
-     * Class to build instances of {@link Errors1}.
+     * Class to build instances of {@link SegmentPricePointErrorDetails}.
      */
     public static class Builder {
-        private List<String> perPage;
         private List<String> pricePoint;
 
-
+        /**
+         * Initialization constructor.
+         */
+        public Builder() {
+        }
 
         /**
-         * Setter for perPage.
-         * @param  perPage  List of String value for perPage.
-         * @return Builder
+         * Initialization constructor.
+         * @param  pricePoint  List of String value for pricePoint.
          */
-        public Builder perPage(List<String> perPage) {
-            this.perPage = perPage;
-            return this;
+        public Builder(List<String> pricePoint) {
+            this.pricePoint = pricePoint;
         }
 
         /**
@@ -128,11 +102,11 @@ public class Errors1
         }
 
         /**
-         * Builds a new {@link Errors1} object using the set fields.
-         * @return {@link Errors1}
+         * Builds a new {@link SegmentPricePointErrorDetails} object using the set fields.
+         * @return {@link SegmentPricePointErrorDetails}
          */
-        public Errors1 build() {
-            return new Errors1(perPage, pricePoint);
+        public SegmentPricePointErrorDetails build() {
+            return new SegmentPricePointErrorDetails(pricePoint);
         }
     }
 }

@@ -334,6 +334,7 @@ public final class ProductFeaturesController extends BaseController {
                 .responseHandler(responseHandler -> responseHandler
                         .deserializer(
                                 response -> ApiHelper.deserialize(response, FeatureCatalogItemResponse.class))
+                        .nullableResponseType(true)
                         .nullify404(false)
                         .localErrorCase("403",
                                  ErrorCase.setReason("Forbidden",
