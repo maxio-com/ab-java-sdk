@@ -338,6 +338,8 @@ String pricePointId = "price_point_id8";
 try {
     ListSegmentsResponse result = eventsBasedBillingSegmentsController.bulkCreateSegments(componentId, pricePointId, null);
     System.out.println(result);
+} catch (EventBasedBillingSegmentException e) {
+    e.printStackTrace();
 } catch (ApiException e) {
     e.printStackTrace();
 }
@@ -348,7 +350,7 @@ try {
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
 | 404 | Not Found | `ApiException` |
-| 422 | Unprocessable Entity (WebDAV) | `ApiException` |
+| 422 | Unprocessable Entity (WebDAV) | [`EventBasedBillingSegmentException`](../../doc/models/event-based-billing-segment-exception.md) |
 
 
 # Bulk Update Segments
@@ -396,6 +398,8 @@ String pricePointId = "price_point_id8";
 try {
     ListSegmentsResponse result = eventsBasedBillingSegmentsController.bulkUpdateSegments(componentId, pricePointId, null);
     System.out.println(result);
+} catch (EventBasedBillingSegmentException e) {
+    e.printStackTrace();
 } catch (ApiException e) {
     e.printStackTrace();
 }
@@ -406,5 +410,5 @@ try {
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
 | 404 | Not Found | `ApiException` |
-| 422 | Unprocessable Entity (WebDAV) | `ApiException` |
+| 422 | Unprocessable Entity (WebDAV) | [`EventBasedBillingSegmentException`](../../doc/models/event-based-billing-segment-exception.md) |
 

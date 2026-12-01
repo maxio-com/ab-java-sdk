@@ -10,6 +10,7 @@ import com.maxio.advancedbilling.ApiHelper;
 import com.maxio.advancedbilling.Server;
 import com.maxio.advancedbilling.exceptions.ApiException;
 import com.maxio.advancedbilling.exceptions.EventBasedBillingListSegmentsErrorsException;
+import com.maxio.advancedbilling.exceptions.EventBasedBillingSegmentException;
 import com.maxio.advancedbilling.exceptions.EventBasedBillingSegmentWriteErrorResponseException;
 import com.maxio.advancedbilling.exceptions.SegmentPricePointErrorsException;
 import com.maxio.advancedbilling.http.request.HttpMethod;
@@ -354,7 +355,7 @@ public final class EventsBasedBillingSegmentsController extends BaseController {
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("422",
                                  ErrorCase.setTemplate("HTTP Response Not OK. Status code: {$statusCode}. Response: '{$response.body}'.",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new EventBasedBillingSegmentException(reason, context)))
                         .globalErrorCase(GLOBAL_ERROR_CASES))
                 .build();
     }
@@ -420,7 +421,7 @@ public final class EventsBasedBillingSegmentsController extends BaseController {
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("422",
                                  ErrorCase.setTemplate("HTTP Response Not OK. Status code: {$statusCode}. Response: '{$response.body}'.",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new EventBasedBillingSegmentException(reason, context)))
                         .globalErrorCase(GLOBAL_ERROR_CASES))
                 .build();
     }
