@@ -57,6 +57,9 @@ public class Customer
     private OptionalNullable<Integer> defaultAutoRenewalProfileId;
     private OptionalNullable<String> maxioid;
     private OptionalNullable<Integer> brandingThemeId;
+    private OptionalNullable<String> electronicAddressKind;
+    private OptionalNullable<String> electronicAddressValue;
+    private OptionalNullable<String> autopayEnrollment;
 
     /**
      * Default constructor.
@@ -102,6 +105,9 @@ public class Customer
      * @param  defaultAutoRenewalProfileId  Integer value for defaultAutoRenewalProfileId.
      * @param  maxioid  String value for maxioid.
      * @param  brandingThemeId  Integer value for brandingThemeId.
+     * @param  electronicAddressKind  String value for electronicAddressKind.
+     * @param  electronicAddressValue  String value for electronicAddressValue.
+     * @param  autopayEnrollment  String value for autopayEnrollment.
      */
     public Customer(
             String firstName,
@@ -139,7 +145,10 @@ public class Customer
             String taxExemptReason,
             Integer defaultAutoRenewalProfileId,
             String maxioid,
-            Integer brandingThemeId) {
+            Integer brandingThemeId,
+            String electronicAddressKind,
+            String electronicAddressValue,
+            String autopayEnrollment) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -176,6 +185,9 @@ public class Customer
         this.defaultAutoRenewalProfileId = OptionalNullable.of(defaultAutoRenewalProfileId);
         this.maxioid = OptionalNullable.of(maxioid);
         this.brandingThemeId = OptionalNullable.of(brandingThemeId);
+        this.electronicAddressKind = OptionalNullable.of(electronicAddressKind);
+        this.electronicAddressValue = OptionalNullable.of(electronicAddressValue);
+        this.autopayEnrollment = OptionalNullable.of(autopayEnrollment);
     }
 
     /**
@@ -216,6 +228,9 @@ public class Customer
      * @param  defaultAutoRenewalProfileId  Integer value for defaultAutoRenewalProfileId.
      * @param  maxioid  String value for maxioid.
      * @param  brandingThemeId  Integer value for brandingThemeId.
+     * @param  electronicAddressKind  String value for electronicAddressKind.
+     * @param  electronicAddressValue  String value for electronicAddressValue.
+     * @param  autopayEnrollment  String value for autopayEnrollment.
      */
 
     protected Customer(String firstName, String lastName, String email,
@@ -237,7 +252,10 @@ public class Customer
             OptionalNullable<String> locale, OptionalNullable<String> defaultSubscriptionGroupUid,
             OptionalNullable<String> salesforceId, OptionalNullable<String> taxExemptReason,
             OptionalNullable<Integer> defaultAutoRenewalProfileId, OptionalNullable<String> maxioid,
-            OptionalNullable<Integer> brandingThemeId) {
+            OptionalNullable<Integer> brandingThemeId,
+            OptionalNullable<String> electronicAddressKind,
+            OptionalNullable<String> electronicAddressValue,
+            OptionalNullable<String> autopayEnrollment) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -274,6 +292,9 @@ public class Customer
         this.defaultAutoRenewalProfileId = defaultAutoRenewalProfileId;
         this.maxioid = maxioid;
         this.brandingThemeId = brandingThemeId;
+        this.electronicAddressKind = electronicAddressKind;
+        this.electronicAddressValue = electronicAddressValue;
+        this.autopayEnrollment = autopayEnrollment;
     }
 
     /**
@@ -1604,6 +1625,139 @@ public class Customer
     }
 
     /**
+     * Internal Getter for ElectronicAddressKind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or
+     * `addressing_line_fr`. Returned as `null` when the customer has no electronic address.
+     * @return Returns the Internal String
+     */
+    @JsonGetter("electronic_address_kind")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonSerialize(using = OptionalNullable.Serializer.class)
+    protected OptionalNullable<String> internalGetElectronicAddressKind() {
+        return this.electronicAddressKind;
+    }
+
+    /**
+     * Getter for ElectronicAddressKind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or
+     * `addressing_line_fr`. Returned as `null` when the customer has no electronic address.
+     * @return Returns the String
+     */
+    public String getElectronicAddressKind() {
+        return OptionalNullable.getFrom(electronicAddressKind);
+    }
+
+    /**
+     * Setter for ElectronicAddressKind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or
+     * `addressing_line_fr`. Returned as `null` when the customer has no electronic address.
+     * @param electronicAddressKind Value for String
+     */
+    @JsonSetter("electronic_address_kind")
+    public void setElectronicAddressKind(String electronicAddressKind) {
+        this.electronicAddressKind = OptionalNullable.of(electronicAddressKind);
+    }
+
+    /**
+     * UnSetter for ElectronicAddressKind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or
+     * `addressing_line_fr`. Returned as `null` when the customer has no electronic address.
+     */
+    public void unsetElectronicAddressKind() {
+        electronicAddressKind = null;
+    }
+
+    /**
+     * Internal Getter for ElectronicAddressValue.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has
+     * no electronic address.
+     * @return Returns the Internal String
+     */
+    @JsonGetter("electronic_address_value")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonSerialize(using = OptionalNullable.Serializer.class)
+    protected OptionalNullable<String> internalGetElectronicAddressValue() {
+        return this.electronicAddressValue;
+    }
+
+    /**
+     * Getter for ElectronicAddressValue.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has
+     * no electronic address.
+     * @return Returns the String
+     */
+    public String getElectronicAddressValue() {
+        return OptionalNullable.getFrom(electronicAddressValue);
+    }
+
+    /**
+     * Setter for ElectronicAddressValue.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has
+     * no electronic address.
+     * @param electronicAddressValue Value for String
+     */
+    @JsonSetter("electronic_address_value")
+    public void setElectronicAddressValue(String electronicAddressValue) {
+        this.electronicAddressValue = OptionalNullable.of(electronicAddressValue);
+    }
+
+    /**
+     * UnSetter for ElectronicAddressValue.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has
+     * no electronic address.
+     */
+    public void unsetElectronicAddressValue() {
+        electronicAddressValue = null;
+    }
+
+    /**
+     * Internal Getter for AutopayEnrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`.
+     * Returned as `null` when no mode is set. This field is omitted on sites without
+     * invoice-centric billing.
+     * @return Returns the Internal String
+     */
+    @JsonGetter("autopay_enrollment")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonSerialize(using = OptionalNullable.Serializer.class)
+    protected OptionalNullable<String> internalGetAutopayEnrollment() {
+        return this.autopayEnrollment;
+    }
+
+    /**
+     * Getter for AutopayEnrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`.
+     * Returned as `null` when no mode is set. This field is omitted on sites without
+     * invoice-centric billing.
+     * @return Returns the String
+     */
+    public String getAutopayEnrollment() {
+        return OptionalNullable.getFrom(autopayEnrollment);
+    }
+
+    /**
+     * Setter for AutopayEnrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`.
+     * Returned as `null` when no mode is set. This field is omitted on sites without
+     * invoice-centric billing.
+     * @param autopayEnrollment Value for String
+     */
+    @JsonSetter("autopay_enrollment")
+    public void setAutopayEnrollment(String autopayEnrollment) {
+        this.autopayEnrollment = OptionalNullable.of(autopayEnrollment);
+    }
+
+    /**
+     * UnSetter for AutopayEnrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`.
+     * Returned as `null` when no mode is set. This field is omitted on sites without
+     * invoice-centric billing.
+     */
+    public void unsetAutopayEnrollment() {
+        autopayEnrollment = null;
+    }
+
+    /**
      * Converts this Customer into string format.
      * @return String representation of this class
      */
@@ -1625,7 +1779,9 @@ public class Customer
                 + defaultSubscriptionGroupUid + ", salesforceId=" + salesforceId
                 + ", taxExemptReason=" + taxExemptReason + ", defaultAutoRenewalProfileId="
                 + defaultAutoRenewalProfileId + ", maxioid=" + maxioid + ", brandingThemeId="
-                + brandingThemeId + ", additionalProperties=" + getAdditionalProperties() + "]";
+                + brandingThemeId + ", electronicAddressKind=" + electronicAddressKind
+                + ", electronicAddressValue=" + electronicAddressValue + ", autopayEnrollment="
+                + autopayEnrollment + ", additionalProperties=" + getAdditionalProperties() + "]";
     }
 
     /**
@@ -1671,6 +1827,9 @@ public class Customer
         builder.defaultAutoRenewalProfileId = internalGetDefaultAutoRenewalProfileId();
         builder.maxioid = internalGetMaxioid();
         builder.brandingThemeId = internalGetBrandingThemeId();
+        builder.electronicAddressKind = internalGetElectronicAddressKind();
+        builder.electronicAddressValue = internalGetElectronicAddressValue();
+        builder.autopayEnrollment = internalGetAutopayEnrollment();
         return builder;
     }
 
@@ -1714,6 +1873,9 @@ public class Customer
         private OptionalNullable<Integer> defaultAutoRenewalProfileId;
         private OptionalNullable<String> maxioid;
         private OptionalNullable<Integer> brandingThemeId;
+        private OptionalNullable<String> electronicAddressKind;
+        private OptionalNullable<String> electronicAddressValue;
+        private OptionalNullable<String> autopayEnrollment;
 
 
 
@@ -2330,6 +2492,63 @@ public class Customer
         }
 
         /**
+         * Setter for electronicAddressKind.
+         * @param  electronicAddressKind  String value for electronicAddressKind.
+         * @return Builder
+         */
+        public Builder electronicAddressKind(String electronicAddressKind) {
+            this.electronicAddressKind = OptionalNullable.of(electronicAddressKind);
+            return this;
+        }
+
+        /**
+         * UnSetter for electronicAddressKind.
+         * @return Builder
+         */
+        public Builder unsetElectronicAddressKind() {
+            electronicAddressKind = null;
+            return this;
+        }
+
+        /**
+         * Setter for electronicAddressValue.
+         * @param  electronicAddressValue  String value for electronicAddressValue.
+         * @return Builder
+         */
+        public Builder electronicAddressValue(String electronicAddressValue) {
+            this.electronicAddressValue = OptionalNullable.of(electronicAddressValue);
+            return this;
+        }
+
+        /**
+         * UnSetter for electronicAddressValue.
+         * @return Builder
+         */
+        public Builder unsetElectronicAddressValue() {
+            electronicAddressValue = null;
+            return this;
+        }
+
+        /**
+         * Setter for autopayEnrollment.
+         * @param  autopayEnrollment  String value for autopayEnrollment.
+         * @return Builder
+         */
+        public Builder autopayEnrollment(String autopayEnrollment) {
+            this.autopayEnrollment = OptionalNullable.of(autopayEnrollment);
+            return this;
+        }
+
+        /**
+         * UnSetter for autopayEnrollment.
+         * @return Builder
+         */
+        public Builder unsetAutopayEnrollment() {
+            autopayEnrollment = null;
+            return this;
+        }
+
+        /**
          * Builds a new {@link Customer} object using the set fields.
          * @return {@link Customer}
          */
@@ -2340,7 +2559,8 @@ public class Customer
                     portalInviteLastAcceptedAt, taxExempt, surcharging, vatNumber, vatCountry,
                     entityIdentifierKind, entityIdentifierValue, parentId, locale,
                     defaultSubscriptionGroupUid, salesforceId, taxExemptReason,
-                    defaultAutoRenewalProfileId, maxioid, brandingThemeId);
+                    defaultAutoRenewalProfileId, maxioid, brandingThemeId, electronicAddressKind,
+                    electronicAddressValue, autopayEnrollment);
         }
     }
 }

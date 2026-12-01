@@ -14,9 +14,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * This is a model class for EventBasedBillingSegmentError type.
+ * This is a model class for EventBasedBillingSegmentErrorDetails type.
  */
-public class EventBasedBillingSegmentError
+public class EventBasedBillingSegmentErrorDetails
         extends BaseModel {
     private Map<String, Object> segments;
     private List<String> pricePoint;
@@ -24,7 +24,7 @@ public class EventBasedBillingSegmentError
     /**
      * Default constructor.
      */
-    public EventBasedBillingSegmentError() {
+    public EventBasedBillingSegmentErrorDetails() {
     }
 
     /**
@@ -32,7 +32,7 @@ public class EventBasedBillingSegmentError
      * @param  segments  Map of String, value for segments.
      * @param  pricePoint  List of String value for pricePoint.
      */
-    public EventBasedBillingSegmentError(
+    public EventBasedBillingSegmentErrorDetails(
             Map<String, Object> segments,
             List<String> pricePoint) {
         this.segments = segments;
@@ -84,19 +84,19 @@ public class EventBasedBillingSegmentError
     }
 
     /**
-     * Converts this EventBasedBillingSegmentError into string format.
+     * Converts this EventBasedBillingSegmentErrorDetails into string format.
      * @return String representation of this class
      */
     @Override
     public String toString() {
-        return "EventBasedBillingSegmentError [" + "segments=" + segments + ", pricePoint="
+        return "EventBasedBillingSegmentErrorDetails [" + "segments=" + segments + ", pricePoint="
                 + pricePoint + ", additionalProperties=" + getAdditionalProperties() + "]";
     }
 
     /**
-     * Builds a new {@link EventBasedBillingSegmentError.Builder} object.
+     * Builds a new {@link EventBasedBillingSegmentErrorDetails.Builder} object.
      * Creates the instance with the state of the current model.
-     * @return a new {@link EventBasedBillingSegmentError.Builder} object
+     * @return a new {@link EventBasedBillingSegmentErrorDetails.Builder} object
      */
     public Builder toBuilder() {
         Builder builder = new Builder()
@@ -106,7 +106,7 @@ public class EventBasedBillingSegmentError
     }
 
     /**
-     * Class to build instances of {@link EventBasedBillingSegmentError}.
+     * Class to build instances of {@link EventBasedBillingSegmentErrorDetails}.
      */
     public static class Builder {
         private Map<String, Object> segments;
@@ -135,11 +135,11 @@ public class EventBasedBillingSegmentError
         }
 
         /**
-         * Builds a new {@link EventBasedBillingSegmentError} object using the set fields.
-         * @return {@link EventBasedBillingSegmentError}
+         * Builds a new {@link EventBasedBillingSegmentErrorDetails} object using the set fields.
+         * @return {@link EventBasedBillingSegmentErrorDetails}
          */
-        public EventBasedBillingSegmentError build() {
-            return new EventBasedBillingSegmentError(segments, pricePoint);
+        public EventBasedBillingSegmentErrorDetails build() {
+            return new EventBasedBillingSegmentErrorDetails(segments, pricePoint);
         }
     }
 }

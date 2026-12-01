@@ -31,6 +31,9 @@
 | `PlanlessSubscriptionsEnabled` | `Boolean` | Optional | Indicates whether the site allows subscriptions without a plan. | Boolean getPlanlessSubscriptionsEnabled() | setPlanlessSubscriptionsEnabled(Boolean planlessSubscriptionsEnabled) |
 | `PortalEnabled` | `Boolean` | Optional | Whether the Billing Portal is enabled for this site. | Boolean getPortalEnabled() | setPortalEnabled(Boolean portalEnabled) |
 | `Test` | `Boolean` | Optional | - | Boolean getTest() | setTest(Boolean test) |
+| `EntitlementsEnabled` | `Boolean` | Optional | Whether Entitlements is enabled for this site. | Boolean getEntitlementsEnabled() | setEntitlementsEnabled(Boolean entitlementsEnabled) |
+| `WalletsEnabled` | `Boolean` | Optional | Whether Wallets is enabled for this site. | Boolean getWalletsEnabled() | setWalletsEnabled(Boolean walletsEnabled) |
+| `AcceptedPaymentTypes` | `List<String>` | Optional | Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available. | List<String> getAcceptedPaymentTypes() | setAcceptedPaymentTypes(List<String> acceptedPaymentTypes) |
 
 ## Example
 

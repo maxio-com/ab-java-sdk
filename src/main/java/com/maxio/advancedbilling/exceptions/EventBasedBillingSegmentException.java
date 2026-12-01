@@ -8,15 +8,15 @@ package com.maxio.advancedbilling.exceptions;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.maxio.advancedbilling.models.EventBasedBillingSegmentError;
+import com.maxio.advancedbilling.models.EventBasedBillingSegmentErrorDetails;
 import io.apimatic.coreinterfaces.http.Context;
 
 /**
  * This is a model class for EventBasedBillingSegmentException type.
  */
 public class EventBasedBillingSegmentException extends ApiException {
-    private static final long serialVersionUID = 89819017052404877L;
-    private EventBasedBillingSegmentError errors;
+    private static final long serialVersionUID = 89819017679454371L;
+    private EventBasedBillingSegmentErrorDetails errors;
 
     /**
      * Initialization constructor.
@@ -30,19 +30,19 @@ public class EventBasedBillingSegmentException extends ApiException {
 
     /**
      * Getter for Errors.
-     * @return Returns the EventBasedBillingSegmentError
+     * @return Returns the EventBasedBillingSegmentErrorDetails
      */
     @JsonGetter("errors")
-    public EventBasedBillingSegmentError getErrors() {
+    public EventBasedBillingSegmentErrorDetails getErrors() {
         return this.errors;
     }
 
     /**
      * Setter for Errors.
-     * @param errors Value for EventBasedBillingSegmentError
+     * @param errors Value for EventBasedBillingSegmentErrorDetails
      */
     @JsonSetter("errors")
-    private void setErrors(EventBasedBillingSegmentError errors) {
+    private void setErrors(EventBasedBillingSegmentErrorDetails errors) {
         this.errors = errors;
     }
 

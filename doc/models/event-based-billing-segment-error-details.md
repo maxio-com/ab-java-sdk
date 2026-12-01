@@ -1,9 +1,9 @@
 
-# Event Based Billing Segment Error
+# Event Based Billing Segment Error Details
 
 ## Structure
 
-`EventBasedBillingSegmentError`
+`EventBasedBillingSegmentErrorDetails`
 
 ## Fields
 
@@ -16,18 +16,18 @@
 
 ```java
 import com.maxio.advancedbilling.ApiHelper;
-import com.maxio.advancedbilling.models.EventBasedBillingSegmentError;
+import com.maxio.advancedbilling.models.EventBasedBillingSegmentErrorDetails;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 
-EventBasedBillingSegmentError eventBasedBillingSegmentError = new EventBasedBillingSegmentError.Builder()
+EventBasedBillingSegmentErrorDetails eventBasedBillingSegmentErrorDetails = new EventBasedBillingSegmentErrorDetails.Builder()
     .segments(new LinkedHashMap<String, Object>() {{
         put("key0", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"));
-        put("key1", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"));
     }})
     .pricePoint(Arrays.asList(
-        "price_point4"
+        "price_point4",
+        "price_point5"
     ))
     .build();
 ```
