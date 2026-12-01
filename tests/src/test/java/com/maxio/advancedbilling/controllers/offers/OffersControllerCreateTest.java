@@ -5,8 +5,11 @@ import com.maxio.advancedbilling.TestClientProvider;
 import com.maxio.advancedbilling.controllers.OffersController;
 import com.maxio.advancedbilling.exceptions.ApiException;
 import com.maxio.advancedbilling.models.Component;
+import com.maxio.advancedbilling.models.ComponentCurrencyPrice;
 import com.maxio.advancedbilling.models.ComponentPricePoint;
 import com.maxio.advancedbilling.models.Coupon;
+import com.maxio.advancedbilling.models.CreateCurrencyPrice;
+import com.maxio.advancedbilling.models.CreateCurrencyPricesRequest;
 import com.maxio.advancedbilling.models.CreateOffer;
 import com.maxio.advancedbilling.models.CreateOfferComponent;
 import com.maxio.advancedbilling.models.CreateOfferRequest;
@@ -17,6 +20,10 @@ import com.maxio.advancedbilling.models.OfferItem;
 import com.maxio.advancedbilling.models.Product;
 import com.maxio.advancedbilling.models.ProductFamily;
 import com.maxio.advancedbilling.models.ProductPricePoint;
+import com.maxio.advancedbilling.models.UpdateComponentPricePoint;
+import com.maxio.advancedbilling.models.UpdateComponentPricePointRequest;
+import com.maxio.advancedbilling.models.containers.UpdateComponentPricePointComponentId;
+import com.maxio.advancedbilling.models.containers.UpdateComponentPricePointPricePointId;
 import com.maxio.advancedbilling.utils.TestSetup;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -33,6 +40,9 @@ import static org.apache.commons.lang3.RandomStringUtils.randomAlphabetic;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class OffersControllerCreateTest {
+    private static final double ON_OFF_EUR_PRICE = 1.25;
+    private static final double METERED_EUR_PRICE = 9.5;
+
     private final TestSetup testSetup = new TestSetup();
     private final AdvancedBillingClient client = TestClientProvider.getClient();
     private final OffersController offersController = client.getOffersController();
@@ -41,6 +51,8 @@ public class OffersControllerCreateTest {
     private ProductPricePoint productPricePoint;
     private Component onOffComponent;
     private Component meteredComponent;
+    private ComponentCurrencyPrice onOffEuroPrice;
+    private ComponentCurrencyPrice meteredEuroPrice;
     private ComponentPricePoint componentPricePoint;
     private Coupon coupon;
 
@@ -50,9 +62,38 @@ public class OffersControllerCreateTest {
         product = testSetup.createProduct(productFamily);
         onOffComponent = testSetup.createOnOffComponent(productFamily.getId());
         meteredComponent = testSetup.createMeteredComponent(productFamily, 10.0);
+        onOffEuroPrice = createFixedEuroPrice(onOffComponent, ON_OFF_EUR_PRICE);
+        meteredEuroPrice = createFixedEuroPrice(meteredComponent, METERED_EUR_PRICE);
         componentPricePoint = testSetup.createComponentPricePoint(meteredComponent.getId());
         coupon = testSetup.createAmountCoupon(productFamily, 10, true);
         productPricePoint = testSetup.createProductPricePoint(product, "custom price point");
+    }
+
+    private ComponentCurrencyPrice createFixedEuroPrice(Component component, double euroPrice)
+            throws IOException, ApiException {
+        // Pin only this fixture's default price point, not the shared site's exchange rate.
+        ComponentPricePoint defaultPricePoint = client.getComponentPricePointsController()
+                .updateComponentPricePoint(
+                        UpdateComponentPricePointComponentId.fromNumber(component.getId()),
+                        UpdateComponentPricePointPricePointId.fromNumber(component.getDefaultPricePointId()),
+                        new UpdateComponentPricePointRequest(new UpdateComponentPricePoint.Builder()
+                                .useSiteExchangeRate(false)
+                                .build()))
+                .getPricePoint();
+        assertThat(defaultPricePoint.getUseSiteExchangeRate()).isFalse();
+        assertThat(defaultPricePoint.getPrices()).hasSize(1);
+
+        List<ComponentCurrencyPrice> currencyPrices = client.getComponentPricePointsController()
+                .createCurrencyPrices(defaultPricePoint.getId(), new CreateCurrencyPricesRequest(List.of(
+                        new CreateCurrencyPrice.Builder()
+                                .currency("EUR")
+                                .price(euroPrice)
+                                .priceId(defaultPricePoint.getPrices().get(0).getId())
+                                .build())))
+                .getCurrencyPrices();
+        assertThat(currencyPrices).hasSize(1);
+        assertThat(currencyPrices.get(0).getId()).isNotNull();
+        return currencyPrices.get(0);
     }
 
     @Test
@@ -118,15 +159,15 @@ public class OffersControllerCreateTest {
 
         assertThat(onOffItem.getCurrencyPrices()).hasSize(1);
         CurrencyPrice onOffPrice = onOffItem.getCurrencyPrices().get(0);
-        assertThat(onOffPrice.getId()).isNull();
+        assertThat(onOffPrice.getId()).isEqualTo(onOffEuroPrice.getId());
         assertThat(onOffPrice.getCurrency()).isEqualTo("EUR");
-        assertThat(onOffPrice.getPrice()).isNotNull().isPositive().isFinite();
+        assertThat(onOffPrice.getPrice()).isEqualTo(ON_OFF_EUR_PRICE);
         assertThat(onOffPrice.getFormattedPrice())
                 .isNotBlank()
                 .startsWith("€");
         assertThat(onOffPrice.getProductPricePointId()).isNull();
         assertThat(onOffPrice.getRole()).isNull();
-        assertThat(onOffPrice.getPriceId()).isNotNull();
+        assertThat(onOffPrice.getPriceId()).isEqualTo(onOffEuroPrice.getPriceId());
         assertThat(onOffPrice.getPricePointId()).isEqualTo(onOffComponent.getDefaultPricePointId());
 
         OfferItem meteredItem = items.get(1);
@@ -142,15 +183,15 @@ public class OffersControllerCreateTest {
 
         assertThat(meteredItem.getCurrencyPrices()).hasSize(1);
         CurrencyPrice meteredPrice = meteredItem.getCurrencyPrices().get(0);
-        assertThat(meteredPrice.getId()).isNull();
+        assertThat(meteredPrice.getId()).isEqualTo(meteredEuroPrice.getId());
         assertThat(meteredPrice.getCurrency()).isEqualTo("EUR");
-        assertThat(meteredPrice.getPrice()).isNotNull().isPositive().isFinite();
+        assertThat(meteredPrice.getPrice()).isEqualTo(METERED_EUR_PRICE);
         assertThat(meteredPrice.getFormattedPrice())
                 .isNotBlank()
                 .startsWith("€");
         assertThat(meteredPrice.getProductPricePointId()).isNull();
         assertThat(meteredPrice.getRole()).isNull();
-        assertThat(meteredPrice.getPriceId()).isNotNull();
+        assertThat(meteredPrice.getPriceId()).isEqualTo(meteredEuroPrice.getPriceId());
         assertThat(meteredPrice.getPricePointId()).isEqualTo(meteredComponent.getDefaultPricePointId());
     }
 
