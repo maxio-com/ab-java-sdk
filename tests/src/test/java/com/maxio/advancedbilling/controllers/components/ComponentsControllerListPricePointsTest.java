@@ -10,6 +10,8 @@ import com.maxio.advancedbilling.models.CreateCurrencyPrice;
 import com.maxio.advancedbilling.models.CreateCurrencyPricesRequest;
 import com.maxio.advancedbilling.models.ListComponentPricePointsInput;
 import com.maxio.advancedbilling.models.PricePointType;
+import com.maxio.advancedbilling.models.containers.ReadComponentPricePointComponentId;
+import com.maxio.advancedbilling.models.containers.ReadComponentPricePointPricePointId;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -54,6 +56,18 @@ public class ComponentsControllerListPricePointsTest extends ComponentsControlle
         componentPricePoint2CurrencyPrices = COMPONENTS__PRICE_POINT_CONTROLLER
                 .createCurrencyPrices(componentPricePoint2.getId(), createCurrencyPricesRequest)
                 .getCurrencyPrices();
+
+        // Setup writes can advance updatedAt after the original create responses.
+        refreshUpdatedAt(componentPricePoint1);
+        refreshUpdatedAt(componentPricePoint2);
+    }
+
+    private void refreshUpdatedAt(ComponentPricePoint pricePoint) throws IOException, ApiException {
+        pricePoint.setUpdatedAt(COMPONENTS__PRICE_POINT_CONTROLLER.readComponentPricePoint(
+                ReadComponentPricePointComponentId.fromNumber(component.getId()),
+                ReadComponentPricePointPricePointId.fromNumber(pricePoint.getId()),
+                false
+        ).getPricePoint().getUpdatedAt());
     }
 
     @Test

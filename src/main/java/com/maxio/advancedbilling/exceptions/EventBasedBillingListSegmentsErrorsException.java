@@ -30,6 +30,7 @@ public class EventBasedBillingListSegmentsErrorsException extends ApiException {
 
     /**
      * Getter for Errors.
+     * Validation error details for listing segments.
      * @return Returns the Errors
      */
     @JsonGetter("errors")
@@ -39,6 +40,7 @@ public class EventBasedBillingListSegmentsErrorsException extends ApiException {
 
     /**
      * Setter for Errors.
+     * Validation error details for listing segments.
      * @param errors Value for Errors
      */
     @JsonSetter("errors")

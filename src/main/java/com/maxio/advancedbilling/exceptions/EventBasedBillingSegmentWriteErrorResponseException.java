@@ -12,10 +12,10 @@ import io.apimatic.coreinterfaces.http.Context;
 import java.util.Map;
 
 /**
- * This is a model class for EventBasedBillingSegmentErrorsException type.
+ * This is a model class for EventBasedBillingSegmentWriteErrorResponseException type.
  */
-public class EventBasedBillingSegmentErrorsException extends ApiException {
-    private static final long serialVersionUID = 18296201083542039L;
+public class EventBasedBillingSegmentWriteErrorResponseException extends ApiException {
+    private static final long serialVersionUID = 25314914556555266L;
     private Map<String, Object> errors;
 
     /**
@@ -23,16 +23,13 @@ public class EventBasedBillingSegmentErrorsException extends ApiException {
      * @param   reason  The reason for throwing exception
      * @param   context The context of the API exception
      */
-    public EventBasedBillingSegmentErrorsException(String reason, Context context) {
+    public EventBasedBillingSegmentWriteErrorResponseException(String reason, Context context) {
         super(reason, context);
     }
 
 
     /**
      * Getter for Errors.
-     * The key of the object would be a number (an index in the request array) where the error
-     * occurred. In the value object, the key represents the field and the value is an array with
-     * error messages. In most cases, this object would contain just one key.
      * @return Returns the Map of String, Object
      */
     @JsonGetter("errors")
@@ -42,9 +39,6 @@ public class EventBasedBillingSegmentErrorsException extends ApiException {
 
     /**
      * Setter for Errors.
-     * The key of the object would be a number (an index in the request array) where the error
-     * occurred. In the value object, the key represents the field and the value is an array with
-     * error messages. In most cases, this object would contain just one key.
      * @param errors Value for Map of String, Object
      */
     @JsonSetter("errors")
@@ -53,12 +47,12 @@ public class EventBasedBillingSegmentErrorsException extends ApiException {
     }
 
     /**
-     * Converts this EventBasedBillingSegmentErrorsException into string format.
+     * Converts this EventBasedBillingSegmentWriteErrorResponseException into string format.
      * @return String representation of this class
      */
     @Override
     public String toString() {
-        return "EventBasedBillingSegmentErrorsException [" + "statusCode=" + getResponseCode()
-                + ", message=" + getMessage() + ", errors=" + errors + "]";
+        return "EventBasedBillingSegmentWriteErrorResponseException [" + "statusCode="
+                + getResponseCode() + ", message=" + getMessage() + ", errors=" + errors + "]";
     }
 }

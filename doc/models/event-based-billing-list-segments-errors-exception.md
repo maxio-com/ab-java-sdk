@@ -9,7 +9,7 @@
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `Errors` | [`Errors`](../../doc/models/errors.md) | Optional | - | Errors getErrors() | setErrors(Errors errors) |
+| `Errors` | [`Errors`](../../doc/models/errors.md) | Optional | Validation error details for listing segments. | Errors getErrors() | setErrors(Errors errors) |
 
 ## Example
 

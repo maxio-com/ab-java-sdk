@@ -35,8 +35,13 @@ public class Site
     private NetTerms netTerms;
     private Boolean multiFrequencyEnabled;
     private Boolean autoRenewalsEnabled;
+    private Boolean listPricingEnabled;
+    private Boolean planlessSubscriptionsEnabled;
     private Boolean portalEnabled;
     private Boolean test;
+    private Boolean entitlementsEnabled;
+    private Boolean walletsEnabled;
+    private List<String> acceptedPaymentTypes;
 
     /**
      * Default constructor.
@@ -65,8 +70,13 @@ public class Site
      * @param  netTerms  NetTerms value for netTerms.
      * @param  multiFrequencyEnabled  Boolean value for multiFrequencyEnabled.
      * @param  autoRenewalsEnabled  Boolean value for autoRenewalsEnabled.
+     * @param  listPricingEnabled  Boolean value for listPricingEnabled.
+     * @param  planlessSubscriptionsEnabled  Boolean value for planlessSubscriptionsEnabled.
      * @param  portalEnabled  Boolean value for portalEnabled.
      * @param  test  Boolean value for test.
+     * @param  entitlementsEnabled  Boolean value for entitlementsEnabled.
+     * @param  walletsEnabled  Boolean value for walletsEnabled.
+     * @param  acceptedPaymentTypes  List of String value for acceptedPaymentTypes.
      */
     public Site(
             Integer id,
@@ -87,8 +97,13 @@ public class Site
             NetTerms netTerms,
             Boolean multiFrequencyEnabled,
             Boolean autoRenewalsEnabled,
+            Boolean listPricingEnabled,
+            Boolean planlessSubscriptionsEnabled,
             Boolean portalEnabled,
-            Boolean test) {
+            Boolean test,
+            Boolean entitlementsEnabled,
+            Boolean walletsEnabled,
+            List<String> acceptedPaymentTypes) {
         this.id = id;
         this.name = name;
         this.subdomain = subdomain;
@@ -107,8 +122,13 @@ public class Site
         this.netTerms = netTerms;
         this.multiFrequencyEnabled = multiFrequencyEnabled;
         this.autoRenewalsEnabled = autoRenewalsEnabled;
+        this.listPricingEnabled = listPricingEnabled;
+        this.planlessSubscriptionsEnabled = planlessSubscriptionsEnabled;
         this.portalEnabled = portalEnabled;
         this.test = test;
+        this.entitlementsEnabled = entitlementsEnabled;
+        this.walletsEnabled = walletsEnabled;
+        this.acceptedPaymentTypes = acceptedPaymentTypes;
     }
 
     /**
@@ -460,6 +480,48 @@ public class Site
     }
 
     /**
+     * Getter for ListPricingEnabled.
+     * Indicates whether the site has list vs sales pricing enabled.
+     * @return Returns the Boolean
+     */
+    @JsonGetter("list_pricing_enabled")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public Boolean getListPricingEnabled() {
+        return listPricingEnabled;
+    }
+
+    /**
+     * Setter for ListPricingEnabled.
+     * Indicates whether the site has list vs sales pricing enabled.
+     * @param listPricingEnabled Value for Boolean
+     */
+    @JsonSetter("list_pricing_enabled")
+    public void setListPricingEnabled(Boolean listPricingEnabled) {
+        this.listPricingEnabled = listPricingEnabled;
+    }
+
+    /**
+     * Getter for PlanlessSubscriptionsEnabled.
+     * Indicates whether the site allows subscriptions without a plan.
+     * @return Returns the Boolean
+     */
+    @JsonGetter("planless_subscriptions_enabled")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public Boolean getPlanlessSubscriptionsEnabled() {
+        return planlessSubscriptionsEnabled;
+    }
+
+    /**
+     * Setter for PlanlessSubscriptionsEnabled.
+     * Indicates whether the site allows subscriptions without a plan.
+     * @param planlessSubscriptionsEnabled Value for Boolean
+     */
+    @JsonSetter("planless_subscriptions_enabled")
+    public void setPlanlessSubscriptionsEnabled(Boolean planlessSubscriptionsEnabled) {
+        this.planlessSubscriptionsEnabled = planlessSubscriptionsEnabled;
+    }
+
+    /**
      * Getter for PortalEnabled.
      * Whether the Billing Portal is enabled for this site.
      * @return Returns the Boolean
@@ -500,6 +562,71 @@ public class Site
     }
 
     /**
+     * Getter for EntitlementsEnabled.
+     * Whether Entitlements is enabled for this site.
+     * @return Returns the Boolean
+     */
+    @JsonGetter("entitlements_enabled")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public Boolean getEntitlementsEnabled() {
+        return entitlementsEnabled;
+    }
+
+    /**
+     * Setter for EntitlementsEnabled.
+     * Whether Entitlements is enabled for this site.
+     * @param entitlementsEnabled Value for Boolean
+     */
+    @JsonSetter("entitlements_enabled")
+    public void setEntitlementsEnabled(Boolean entitlementsEnabled) {
+        this.entitlementsEnabled = entitlementsEnabled;
+    }
+
+    /**
+     * Getter for WalletsEnabled.
+     * Whether Wallets is enabled for this site.
+     * @return Returns the Boolean
+     */
+    @JsonGetter("wallets_enabled")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public Boolean getWalletsEnabled() {
+        return walletsEnabled;
+    }
+
+    /**
+     * Setter for WalletsEnabled.
+     * Whether Wallets is enabled for this site.
+     * @param walletsEnabled Value for Boolean
+     */
+    @JsonSetter("wallets_enabled")
+    public void setWalletsEnabled(Boolean walletsEnabled) {
+        this.walletsEnabled = walletsEnabled;
+    }
+
+    /**
+     * Getter for AcceptedPaymentTypes.
+     * Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is
+     * empty if no supported payment type is available.
+     * @return Returns the List of String
+     */
+    @JsonGetter("accepted_payment_types")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public List<String> getAcceptedPaymentTypes() {
+        return acceptedPaymentTypes;
+    }
+
+    /**
+     * Setter for AcceptedPaymentTypes.
+     * Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is
+     * empty if no supported payment type is available.
+     * @param acceptedPaymentTypes Value for List of String
+     */
+    @JsonSetter("accepted_payment_types")
+    public void setAcceptedPaymentTypes(List<String> acceptedPaymentTypes) {
+        this.acceptedPaymentTypes = acceptedPaymentTypes;
+    }
+
+    /**
      * Converts this Site into string format.
      * @return String representation of this class
      */
@@ -516,8 +643,12 @@ public class Site
                 + defaultPaymentCollectionMethod + ", organizationAddress=" + organizationAddress
                 + ", taxConfiguration=" + taxConfiguration + ", netTerms=" + netTerms
                 + ", multiFrequencyEnabled=" + multiFrequencyEnabled + ", autoRenewalsEnabled="
-                + autoRenewalsEnabled + ", portalEnabled=" + portalEnabled + ", test=" + test
-                + ", additionalProperties=" + getAdditionalProperties() + "]";
+                + autoRenewalsEnabled + ", listPricingEnabled=" + listPricingEnabled
+                + ", planlessSubscriptionsEnabled=" + planlessSubscriptionsEnabled
+                + ", portalEnabled=" + portalEnabled + ", test=" + test + ", entitlementsEnabled="
+                + entitlementsEnabled + ", walletsEnabled=" + walletsEnabled
+                + ", acceptedPaymentTypes=" + acceptedPaymentTypes + ", additionalProperties="
+                + getAdditionalProperties() + "]";
     }
 
     /**
@@ -545,8 +676,13 @@ public class Site
                 .netTerms(getNetTerms())
                 .multiFrequencyEnabled(getMultiFrequencyEnabled())
                 .autoRenewalsEnabled(getAutoRenewalsEnabled())
+                .listPricingEnabled(getListPricingEnabled())
+                .planlessSubscriptionsEnabled(getPlanlessSubscriptionsEnabled())
                 .portalEnabled(getPortalEnabled())
-                .test(getTest());
+                .test(getTest())
+                .entitlementsEnabled(getEntitlementsEnabled())
+                .walletsEnabled(getWalletsEnabled())
+                .acceptedPaymentTypes(getAcceptedPaymentTypes());
         return builder;
     }
 
@@ -572,8 +708,13 @@ public class Site
         private NetTerms netTerms;
         private Boolean multiFrequencyEnabled;
         private Boolean autoRenewalsEnabled;
+        private Boolean listPricingEnabled;
+        private Boolean planlessSubscriptionsEnabled;
         private Boolean portalEnabled;
         private Boolean test;
+        private Boolean entitlementsEnabled;
+        private Boolean walletsEnabled;
+        private List<String> acceptedPaymentTypes;
 
 
 
@@ -760,6 +901,26 @@ public class Site
         }
 
         /**
+         * Setter for listPricingEnabled.
+         * @param  listPricingEnabled  Boolean value for listPricingEnabled.
+         * @return Builder
+         */
+        public Builder listPricingEnabled(Boolean listPricingEnabled) {
+            this.listPricingEnabled = listPricingEnabled;
+            return this;
+        }
+
+        /**
+         * Setter for planlessSubscriptionsEnabled.
+         * @param  planlessSubscriptionsEnabled  Boolean value for planlessSubscriptionsEnabled.
+         * @return Builder
+         */
+        public Builder planlessSubscriptionsEnabled(Boolean planlessSubscriptionsEnabled) {
+            this.planlessSubscriptionsEnabled = planlessSubscriptionsEnabled;
+            return this;
+        }
+
+        /**
          * Setter for portalEnabled.
          * @param  portalEnabled  Boolean value for portalEnabled.
          * @return Builder
@@ -780,6 +941,36 @@ public class Site
         }
 
         /**
+         * Setter for entitlementsEnabled.
+         * @param  entitlementsEnabled  Boolean value for entitlementsEnabled.
+         * @return Builder
+         */
+        public Builder entitlementsEnabled(Boolean entitlementsEnabled) {
+            this.entitlementsEnabled = entitlementsEnabled;
+            return this;
+        }
+
+        /**
+         * Setter for walletsEnabled.
+         * @param  walletsEnabled  Boolean value for walletsEnabled.
+         * @return Builder
+         */
+        public Builder walletsEnabled(Boolean walletsEnabled) {
+            this.walletsEnabled = walletsEnabled;
+            return this;
+        }
+
+        /**
+         * Setter for acceptedPaymentTypes.
+         * @param  acceptedPaymentTypes  List of String value for acceptedPaymentTypes.
+         * @return Builder
+         */
+        public Builder acceptedPaymentTypes(List<String> acceptedPaymentTypes) {
+            this.acceptedPaymentTypes = acceptedPaymentTypes;
+            return this;
+        }
+
+        /**
          * Builds a new {@link Site} object using the set fields.
          * @return {@link Site}
          */
@@ -789,7 +980,8 @@ public class Site
                     customerHierarchyEnabled, whopaysEnabled, whopaysDefaultPayer,
                     allocationSettings, defaultPaymentCollectionMethod, organizationAddress,
                     taxConfiguration, netTerms, multiFrequencyEnabled, autoRenewalsEnabled,
-                    portalEnabled, test);
+                    listPricingEnabled, planlessSubscriptionsEnabled, portalEnabled, test,
+                    entitlementsEnabled, walletsEnabled, acceptedPaymentTypes);
         }
     }
 }

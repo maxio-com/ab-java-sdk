@@ -27,8 +27,13 @@
 | `NetTerms` | [`NetTerms`](../../doc/models/net-terms.md) | Optional | - | NetTerms getNetTerms() | setNetTerms(NetTerms netTerms) |
 | `MultiFrequencyEnabled` | `Boolean` | Optional | Whether the site has the multi-frequency billing feature enabled. Only present when relationship invoicing is active. | Boolean getMultiFrequencyEnabled() | setMultiFrequencyEnabled(Boolean multiFrequencyEnabled) |
 | `AutoRenewalsEnabled` | `Boolean` | Optional | Whether the auto-renewals feature is enabled for this site. | Boolean getAutoRenewalsEnabled() | setAutoRenewalsEnabled(Boolean autoRenewalsEnabled) |
+| `ListPricingEnabled` | `Boolean` | Optional | Indicates whether the site has list vs sales pricing enabled. | Boolean getListPricingEnabled() | setListPricingEnabled(Boolean listPricingEnabled) |
+| `PlanlessSubscriptionsEnabled` | `Boolean` | Optional | Indicates whether the site allows subscriptions without a plan. | Boolean getPlanlessSubscriptionsEnabled() | setPlanlessSubscriptionsEnabled(Boolean planlessSubscriptionsEnabled) |
 | `PortalEnabled` | `Boolean` | Optional | Whether the Billing Portal is enabled for this site. | Boolean getPortalEnabled() | setPortalEnabled(Boolean portalEnabled) |
 | `Test` | `Boolean` | Optional | - | Boolean getTest() | setTest(Boolean test) |
+| `EntitlementsEnabled` | `Boolean` | Optional | Whether Entitlements is enabled for this site. | Boolean getEntitlementsEnabled() | setEntitlementsEnabled(Boolean entitlementsEnabled) |
+| `WalletsEnabled` | `Boolean` | Optional | Whether Wallets is enabled for this site. | Boolean getWalletsEnabled() | setWalletsEnabled(Boolean walletsEnabled) |
+| `AcceptedPaymentTypes` | `List<String>` | Optional | Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available. | List<String> getAcceptedPaymentTypes() | setAcceptedPaymentTypes(List<String> acceptedPaymentTypes) |
 
 ## Example
 
